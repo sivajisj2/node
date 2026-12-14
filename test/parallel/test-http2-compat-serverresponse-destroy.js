@@ -33,7 +33,9 @@ const server = http2.createServer(common.mustCall((req, res) => {
     nextError = errors.shift();
   }
 
+  assert.strictEqual(res.destroyed, false);
   res.destroy(nextError);
+  assert.strictEqual(res.destroyed, true);
 }, 3));
 
 server.listen(0, common.mustCall(() => {
